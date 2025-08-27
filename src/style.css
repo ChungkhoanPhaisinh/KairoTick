@@ -1,0 +1,43 @@
+/* Functional CSS only */
+.tab-content-container { display: none; }
+.tab-content-container.active { display: block; }
+
+/* Makes the tab selector fill height and stick to edges */
+#TabSelector {
+    display: flex;
+    flex-direction: column;
+    height: 100vh; /* Full viewport height */
+    background-color: lightcoral;
+}
+.tab-bttn {
+    cursor: pointer;
+    background-color: tomato;
+    padding: 10px;
+}
+.tab-bttn:hover {
+    filter: brightness(0.8); /* Darkens the button slightly on hover */
+}
+.tab-bttn.active { background-color: red; }
+
+.input-field {
+    margin-bottom: 10px;
+}
+
+.input-field label {
+    width: 125px;
+    display: inline-block;
+}
+
+.login-bttn {
+    background-color: lightskyblue;
+    padding: 10px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+}
+.login-bttn:hover {
+    filter: brightness(0.8);
+}
+.login-bttn.login_success {
+    background-color: lightgreen;
+}

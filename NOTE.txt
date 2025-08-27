@@ -1,0 +1,55 @@
+localStorage is used as a global holder for various data
+
+localStorage is used for simple load/save data:
++ investor_id : User's investorId, used as username to subscribe to DNSE's MQTT server
++ token: User's authentication token, used as password to subscribe to DNSE's MQTT server
++ warning_value: The value of user's chosen warning line
++ imei: Zalo IMEI
++ cookie: Zalo cookies
++ user_agent: Zalo UserAgent
+
+
+MQTT message format examples:
++ plaintext/quotes/krx/mdds/stockinfo/v1/roundlot/symbol/{symbol} : {
+    "marketId":"MARKET_ID_DVX","boardId":"BOARD_ID_G1","isin":"VN41I1F70006","symbol":"41I1F7000","tradingTime":"2025-06-26T08:40:00.064Z",
+    "productId":"D1DVXFUVN3","productGrpId":"PRODUCT_GRP_ID_FIO","securityGroupId":"SECURITY_GROUP_ID_FU","referencePrice":1450.2,"highLimitPrice":1551.7,
+    "lowLimitPrice":1348.7,"highestPrice":1457.7,"lowestPrice":1447.1,"openPrice":1449.7,"closePrice":1448.8,"averagePrice":1451.795,
+    "buyForeignQuantity":"3143","sellForeignQuantity":"3147","securityStatus":"SI_SECURITY_STATUS_NO_HALT","expectedTradePrice":1448.8,
+    "expectedTradeQuantity":"7560","openInterestQuantity":"44897","totalVolumeTraded":"142705","grossTradeAmount":20717.83372,"matchPrice":1448.8,
+    "matchQuantity":"6","matchValue":8.6928E-6,"changedValue":-1.4,"changedRatio":-0.1,"tradingSessionId":"TRADING_SESSION_ID_30",
+    "lastTradingDate":"2025-07-17T00:00:00Z","symbolType":"VN30F1M","maturityDate":"2025-07-17T00:00:00Z","contractMultiplier":100000.0,"listedShares":"0",
+    "settlementMethod":"SETTLE_METHOD_CASH","firstTradingDate":"2025-05-16T00:00:00Z","finalSettlementDate":"2025-07-18T00:00:00Z",
+    "listingDate":"2025-05-16T00:00:00Z","couponRate":0.0,"yield":0.0,"symbolAdminStatusCode":"SYMBOL_ADMIN_STATUS_CODE_NRM",
+    "symbolTradingMethodStatusCode":"SYMBOL_TRADING_METHOD_STATUS_CODE_NRM","symbolTradingSanctionStatusCode":"SYMBOL_TRADING_SANCTION_STATUS_CODE_NRM",
+    "boardIdOriginal":"BOARD_ID_G1","buyForeignValue":456.83841,"sellForeignValue":456.53053
+}
+
++ plaintext/quotes/krx/mdds/topprice/v1/roundlot/symbol/{symbol} : {
+    "marketId":"MARKET_ID_DVX","boardId":"BOARD_ID_G1","isin":"VN41I1F70006","symbol":"41I1F7000","sendingTime":"2025-06-26T07:45:00.592Z",
+    "bid":[{"price":1448.7,"qtty":8.0},{"price":1448.6,"qtty":113.0},{"price":1448.5,"qtty":131.0},{"price":1448.4,"qtty":9.0},{"price":1448.3,"qtty":23.0},{"price":1448.2,"qtty":40.0},{"price":1448.1,"qtty":263.0},{"price":1448.0,"qtty":267.0},{"price":1447.9,"qtty":2.0},{"price":1447.8,"qtty":8.0}],
+    "offer":[{"price":1448.8,"qtty":11.0},{"price":1448.9,"qtty":50.0},{"price":1449.0,"qtty":54.0},{"price":1449.5,"qtty":60.0},{"price":1449.9,"qtty":2.0},{"price":1450.0,"qtty":4.0},{"price":1450.2,"qtty":1.0},{"price":1450.3,"qtty":92.0},{"price":1450.5,"qtty":6.0},{"price":1450.8,"qtty":10.0}],
+    "totalOfferQtty":10890.0,"totalBidQtty":8924.0,"boardIdOriginal":"BOARD_ID_G1","symbolType":"VN30F1M"
+}
+
++ plaintext/quotes/krx/mdds/tick/v1/roundlot/symbol/{symbol} : {
+    "marketId":"MARKET_ID_DVX","boardId":"BOARD_ID_G1","isin":"VN41I1F70006","symbol":"41I1F7000","matchPrice":1459.2,"matchQtty":1.0,
+    "sendingTime":"2025-07-01T07:45:00.533Z","boardIdOriginal":"BOARD_ID_G1","tradingSessionId":"TRADING_SESSION_ID_30","totalVolumeTraded":"148706",
+    "grossTradeAmount":21745.91367,"side":"SIDE_SELL"
+}
+
++ plaintext/quotes/krx/mdds/v2/ohlc/derivative/1/VN30F1M : {
+    "time":"1751440860","open":1468.3,"high":1468.5,"low":1468.1,"close":1468.1,"volume":123,"symbol":"VN30F1M","lastUpdated":"1751440866","type":"DERIVATIVE"
+}
+
++ plaintext/quotes/krx/mdds/v2/ohlc/stock/1/ACB : {
+    "time":"1751441100","open":21.3,"high":21.3,"low":21.3,"close":21.3,"volume":9700,"symbol":"ACB","lastUpdated":"1751441116","type":"STOCK"
+}
+
++ plaintext/quotes/krx/mdds/v2/ohlc/index/1/VN30 : {
+    "time":"1751441220","open":1482.05,"high":1482.14,"low":1481.56,"close":1481.9,"volume":2667696,"symbol":"VN30","lastUpdated":"1751441275","type":"INDEX"
+}
+
++ plaintext/quotes/krx/mdds/v2/ohlc/index/1/VNINDEX : {
+    "time":"1751441280","open":1383.47,"high":1383.47,"low":1383.27,"close":1383.34,"volume":1926912,"symbol":"VNINDEX","lastUpdated":"1751441290",
+    "type":"INDEX"
+}

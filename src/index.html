@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KairoTick</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .market_depth_charts-container {
+            display: flex;
+            /* justify-content: center; */
+            gap: 40px;
+            width: 700px;
+            height: 300px;
+        }
+        .market_depth_chart-wrapper {
+            width: 48%;
+        }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="margin: 0px"> <!-- Make the content touch the edge of the screen -->
+    <div style="display: flex"> <!-- Allow more flexible element placing -->
+        <!-- Tab selector (left-most) -->
+        <div id="TabSelector" style="width: 100px">
+            <div class="tab-bttn active" for="LOGIN-TAB"> <!-- "for" is the same as tab's ID to support easier switch tab functionality -->
+                Login
+            </div>
+            <div class="tab-bttn" for="CONFIG-TAB">
+                Config
+            </div>
+            <div class="tab-bttn" for="CHART-TAB">
+                Chart
+            </div>
+        </div>
+
+        <!-- Tab content containers -->
+        <div style="flex: 1; padding: 10px">
+            <div class="tab-content-container active" id="LOGIN-TAB">
+                <h2>Login DNSE</h2>
+                <form>
+                    <div class="input-field">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="input-field">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <input type="submit" value="Log In" class="login-bttn" id="DNSE_LOGIN_BTTN">
+                </form>
+                <br>
+                <form>
+                    <div class="input-field">
+                        <label for="username">OTP:</label>
+                        <input type="text" id="email-otp" required>
+                        <button id="SEND_OTP_BTTN">Send OTP</button>
+                    </div>
+                    <input type="submit" value="Confirm OTP" class="login-bttn" id="CONFIRM_OTP_BTTN">
+                </form>
+                <hr>
+
+                <h2>Login Zalo</h2>
+                <form>
+                    <div class="input-field">
+                        <label for="zalo_data">Upload JSON File:</label>
+                        <input type="file" id="zalo_data" accept=".json,application/json">
+                    </div>
+                    <input type="submit" value="Log In" class="login-bttn" id="ZALO_LOGIN_BTTN">
+                </form>
+
+                <br>
+                <div class="input-field">
+                    <label for="zalo_thread_id">Zalo Thread ID:</label>
+                    <input type="text" id="zalo_thread_id" required>
+                </div>
+            </div>
+
+            <div class="tab-content-container" id="CONFIG-TAB">
+                <div>
+                    <label for="warning-line">Warning line:</label>
+                    <div class="input-field">
+                        <input type="number" id="warning-line" value="5000">
+                        <button id="SET_WARNING_LINE_BTTN">Set</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content-container" id="CHART-TAB">
+                <div style="display: flex">
+                    <div style="flex: 1">
+                        <h2 style="margin: 0px">VN30</h2>
+                        <span>
+                            <label for="ACCOUNT_IDs">Chọn mã:</label>
+                            <select id="SYMBOL">
+                                <option value="VN30F1M">VN30F1M</option>
+                                <option value="VN30F2M">VN30F2M</option>
+                                <option value="VN30F1Q">VN30F1Q</option>
+                                <option value="VN30F2Q">VN30F2Q</option>
+                            </select>
+                        </span>
+
+                        <div id="TradingViewVN30" style="width: 700px; height: 400px"></div>
+
+                        <h2>Độ sâu thị trường</h2>
+                        <div class="market_depth_charts-container">
+                            <div class="market_depth_chart-wrapper">
+                                <canvas id="BUY_DEPTH_CHART" style="height: 100%;"></canvas>
+                            </div>
+                            <div class="market_depth_chart-wrapper">
+                                <canvas id="SELL_DEPTH_CHART" style="height: 100%;"></canvas>
+                            </div>
+                        </div>
+
+                        <button id="SAVE_DATA">Lưu dữ liệu</button>
+
+                        <!-- <button id="BUY_BTTN">MUA</button>
+                        <button id="SELL_BTTN">BÁN</button> -->
+                        <span>
+                            <label for="ACCOUNT_IDs">Chọn mã tiểu khoản:</label>
+                            <select id="ACCOUNT_IDs">
+                                <option value="">-- Select --</option>
+                            </select>
+                        </span>
+                    </div>
+
+                    <div style="flex: 1">
+                        <h2 style="margin: 0px">Dư mua/bán</h2>
+                        <div id="TradingViewDuMuaBan" style="width: 700px; height: 400px"></div>
+
+                        <h2 style="margin: 0px">Tổng khối lượng giao dịch nước ngoài</h2>
+                        <div id="TradingViewNN" style="width: 700px; height: 400px"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="View.js"></script>
+    <footer>
+        <p>TradingView Lightweight Charts™</p>
+        <p>Copyright (с) 2025 TradingView, Inc. <a href="https://www.tradingview.com/">https://www.tradingview.com/</a></p>
+    </footer>
+</body>
+</html>
